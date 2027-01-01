@@ -178,7 +178,9 @@ export class Device {
         // 只在驱动明确拒绝下发点击时重新定位，避免重复触发已执行的动作。
         if (!(
           error instanceof Error &&
-          /cannot be tapped safely|no confirmed resting position/.test(error.message)
+          /cannot be tapped safely|no confirmed resting position|could not be confirmed as the element a tap would reach/.test(
+            error.message,
+          )
         ))
           throw error;
         if (!blocked) {
