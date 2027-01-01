@@ -54,7 +54,8 @@ jobs:
         working-directory: example/android
         run: |
           sudo chown "$USER" /dev/kvm
-          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
       - name: Run Android tests on Pixel 6
         if: matrix.platform == 'android'
