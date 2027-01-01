@@ -81,11 +81,13 @@ jobs:
       - name: Run iOS tests on iPhone 17
         if: matrix.platform == 'ios'
         run: |
+          pnpm exec agent-device prepare ios-runner --build-only --timeout 600000
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           udid=$(xcrun simctl create ZPaging-CI com.apple.CoreSimulator.SimDeviceType.iPhone-17)
           xcrun simctl bootstatus "$udid" -b
           xcrun simctl install "$udid" "$RUNNER_TEMP/SimBuild/Build/Products/Release-iphonesimulator/ZPaging.app"
           xcrun simctl launch "$udid" com.example.zpaging
+          pnpm exec agent-device prepare ios-runner --platform ios --udid "$udid" --timeout 600000
           E2E_DEVICE="$udid" pnpm test:e2e
 
       - name: Save results and failure screenshots
