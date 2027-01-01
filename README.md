@@ -8,11 +8,15 @@
 
 ## 安装与运行
 
-要求 React 19 及以上、React Native 0.78 及以上。本次验证使用 React 19.3.0 和 React Native 0.88.2。在组件库目录执行 `pnpm pack`，再到你的应用目录安装本地文件。
+要求 React 19 及以上、React Native 0.78 及以上。本次验证使用 React 19.3.0 和 React Native 0.88.2。在应用目录安装已发布的版本。
 
 ```sh
-pnpm add /path/to/react-native-z-paging-2.0.1.tgz
+npm install react-native-z-paging
+# 或
+pnpm add react-native-z-paging
 ```
+
+本地试用可在组件库目录执行 `pnpm pack`，再到应用目录执行 `pnpm add /path/to/react-native-z-paging-2.0.1.tgz`。
 
 要运行仓库中的 Expo 示例，按下面的顺序构建本地依赖。示例使用 AsyncStorage 演示跨重启恢复，应用只用内存缓存时无需安装它。
 

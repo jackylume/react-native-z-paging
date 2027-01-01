@@ -9,6 +9,10 @@
     "react-native"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jackylume/react-native-z-paging.git"
+  },
   "files": [
     "dist",
     "docs"
