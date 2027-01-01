@@ -76,6 +76,14 @@ if [[ $actual_api != "$api" || $abi != x86_64 || $keyboard != 1 ||
 fi
 if [[ $dark == true ]]; then grep -Fxq 'Night mode: yes' "$info"; fi
 
-adb install -r "$RUNNER_TEMP/app-release.apk"
-adb shell am start -W -n com.example.zpaging/.MainActivity
+start_app() {
+  timeout -k 10s 120s adb install -r "$RUNNER_TEMP/app-release.apk" &&
+    timeout -k 10s 60s adb shell am start -W -n com.example.zpaging/.MainActivity
+}
+if ! start_app; then
+  echo "::warning::$id 安装或启动失败，重新连接后再试一次"
+  timeout -k 5s 15s adb reconnect || true
+  timeout -k 5s 60s adb wait-for-device
+  start_app
+fi
 E2E_PLATFORM=android E2E_DEVICE="$ANDROID_SERIAL" pnpm test:e2e

@@ -28,12 +28,20 @@ xcrun simctl ui "$udid" content_size "$size"
 test "$(xcrun simctl ui "$udid" content_size)" = "$size"
 xcrun simctl install "$udid" "$RUNNER_TEMP/ZPaging.app"
 xcrun simctl launch "$udid" com.example.zpaging
-pnpm exec agent-device prepare ios-runner --platform ios --udid "$udid" --timeout 600000
+prepare_runner() {
+  pnpm exec agent-device prepare ios-runner --platform ios --udid "$udid" --timeout 600000
+}
+if ! prepare_runner; then
+  echo "::warning::$id XCTest 启动失败，等待 5 秒后再试一次"
+  sleep 5
+  prepare_runner
+fi
 if [[ $model == iPhone-Duo ]]; then
   node --input-type=module - "$udid" <<'JS'
-import { createAgentDeviceClient } from 'agent-device';
+import { createAgentDeviceClient, ensureDaemon } from 'agent-device';
+await ensureDaemon();
 const client = createAgentDeviceClient({ session: 'ci-duo', responseLevel: 'full' });
-await client.apps.open({ platform: 'ios', udid: process.argv[2], app: 'com.example.zpaging', snapshot: false });
+await client.apps.open({ platform: 'ios', udid: process.argv[2], app: 'com.example.zpaging', relaunch: true, snapshot: false });
 try {
   const { pose } = await client.command.fold({ pose: 'closed' });
   if (pose !== 'closed') throw new Error('Duo 未切换至闭合外屏');
