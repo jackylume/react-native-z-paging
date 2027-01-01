@@ -131,3 +131,21 @@ E2E_PLATFORM=android E2E_DEVICE=emulator-5554 E2E_CASES=chat,history \
 只有当驱动明确拒绝点击时，脚本才会在时限内重新定位。Android 启动时如果驱动明确报启动失败或读不到进程，会记录原因并重试打开一次。两种情况都会输出警告。业务断言失败会记入结果。
 
 对照时记录系统构建号、机型模板、分辨率、字号和应用构建。遇到并发滚动超时，保留当时的证据，再用相同安装包、脚本和时限单独重跑该设备。系统弹窗遮挡或设备断开时，先恢复运行环境，再重跑完整流程。
+
+### GitHub Actions 设备测试
+
+在 Actions 的 [Mobile E2E](https://github.com/jackylume/react-native-z-paging/actions/workflows/mobile.yml) 页面选择 Run workflow，可手动运行任一级别。每组配置都运行上表的 10 个场景。
+
+| 级别     | 自动触发             | Android | iOS | 合计 |
+| -------- | -------------------- | ------: | --: | ---: |
+| `quick`  | PR、推送到 main      |       1 |   1 |    2 |
+| `compat` | 每周一北京时间 03:17 |      16 |  10 |   26 |
+| `full`   | 推送 `v*` 版本标签   |      60 | 157 |  217 |
+
+发布前可执行 `gh workflow run mobile.yml --ref main -f tier=full` 并检查结果。工作流只执行测试，不发布软件包。
+
+快速测试使用 Pixel 6（API 35）和 iPhone 17（iOS 26.5）。每周测试覆盖 Android API 24～37、iOS 26.0、26.2、26.4、26.5、27.2，以及小屏、平板、折叠屏、大字号、深色和 16 KB 页。全量配置见 [Android](../e2e/ci/android.mjs) 和 [iOS](../e2e/ci/ios.mjs)。数量按机型、系统和设置的组合计算。
+
+云端复用两份 Release 构建。Android 使用 x86_64 模拟器，本地原记录为 ARM64。iOS 使用 arm64 模拟器，允许同一主次版本的补丁差异，iPhone Duo 使用闭合外屏。机型或系统不匹配会报错。每批 iOS 最多 5 台，逐台创建并清理。
+
+运行摘要列出设备 ID、实际系统、构建差异、通过数和失败场景。缺失或未跑完的设备会使检查失败。`summary-*` 保存汇总表 30 天，`e2e-*` 保存每台设备的环境记录、场景结果和失败截图 7 天。
