@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "ZPaging",
+    "web": { "favicon": "./assets/icon.png" },
+    "slug": "z-paging-example",
+    "version": "2.0.1",
+    "icon": "./assets/icon.png",
+    "ios": { "bundleIdentifier": "com.example.zpaging" },
+    "android": { "package": "com.example.zpaging", "permissions": ["android.permission.VIBRATE"] }
+  }
+}

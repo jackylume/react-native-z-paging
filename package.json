@@ -1,0 +1,56 @@
+{
+  "name": "react-native-z-paging",
+  "version": "2.0.1",
+  "description": "A typed React Native list with automatic pagination, pull-to-refresh and retries.",
+  "keywords": [
+    "flatlist",
+    "infinite-scroll",
+    "pagination",
+    "react-native"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
+    "bench": "node scripts/benchmark.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vp test run",
+    "test:android": "TEST_PLATFORM=android vp test run",
+    "test:e2e": "node e2e/run.ts",
+    "coverage:platform": "vp test run --coverage --reporter=default --reporter=blob --outputFile.blob=coverage/blobs/${TEST_PLATFORM:-ios}.json",
+    "coverage": "TEST_PLATFORM=ios pnpm coverage:platform && TEST_PLATFORM=android pnpm coverage:platform && MERGE_COVERAGE=1 vp test --mergeReports=coverage/blobs --coverage",
+    "check": "vp check && pnpm coverage && pnpm build"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.21",
+    "@react-native/babel-preset": "0.88.2",
+    "@testing-library/react-native": "14.2.0",
+    "@types/node": "26.6.12",
+    "@types/react": "~19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "agent-device": "0.22.23",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "typescript": "~6.0.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0",
+    "vitest-native": "0.16.2"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-native": ">=0.78"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite@*": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+      "vitest@*": "5.1.2"
+    }
+  }
+}
