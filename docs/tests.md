@@ -146,6 +146,6 @@ E2E_PLATFORM=android E2E_DEVICE=emulator-5554 E2E_CASES=chat,history \
 
 快速测试使用 Pixel 6（API 35）和 iPhone 17（iOS 26.5）。每周测试覆盖 Android API 24～37、iOS 26.0、26.2、26.4、26.5、27.2，以及小屏、平板、折叠屏、大字号、深色和 16 KB 页。全量配置见 [Android](../e2e/ci/android.mjs) 和 [iOS](../e2e/ci/ios.mjs)。数量按机型、系统和设置的组合计算。
 
-云端复用两份 Release 构建。Android 使用 x86_64 模拟器，本地原记录为 ARM64。iOS 使用 arm64 模拟器，允许同一主次版本的补丁差异，iPhone Duo 使用闭合外屏。机型或系统不匹配会报错。每批 iOS 最多 5 台，逐台创建并清理。
+云端复用两份 Release 构建。Android 使用 x86_64 模拟器，本地原记录为 ARM64。iOS 使用 arm64 模拟器，允许同一主次版本的补丁差异，iPhone Duo 使用闭合外屏。机型或系统不匹配会报错。iOS 26.0 每批最多 3 台，其他版本每批最多 5 台，逐台创建并清理。
 
 运行摘要列出设备 ID、实际系统、构建差异、通过数和失败场景。缺失或未跑完的设备会使检查失败。`summary-*` 保存汇总表 30 天，`e2e-*` 保存每台设备的环境记录、场景结果和失败截图 7 天。

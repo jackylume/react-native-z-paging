@@ -43,9 +43,10 @@ const selected = ({ id }) => tier === 'full' || (tier === 'compat' ? compat : qu
 const include = [];
 for (const [runtime, [runner, xcode]] of Object.entries(runtimes)) {
   const devices = ios.filter((d) => d.runtime === runtime && selected(d));
-  // 同版本每批最多五台，共用一次 XCTest 编译，模拟器逐台创建和销毁。
-  for (let i = 0; i < devices.length; i += 5) {
-    const batch = devices.slice(i, i + 5);
+  // macOS 15 连续创建第四台 iOS 26.0 模拟器时多次卡在 BackBoard。
+  const batchSize = runtime === 'iOS-26-0' ? 3 : 5;
+  for (let i = 0; i < devices.length; i += batchSize) {
+    const batch = devices.slice(i, i + batchSize);
     include.push({
       platform: 'ios',
       runner,
