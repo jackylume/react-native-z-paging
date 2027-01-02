@@ -86,4 +86,9 @@ if ! start_app; then
   timeout -k 5s 60s adb wait-for-device
   start_app
 fi
+# AOSP 桌面冷启动时的无响应弹窗会遮住已打开的示例，仅处理 Launcher3。
+if adb shell dumpsys window | grep -E 'mCurrentFocus=.*Application Not Responding: com\.android\.launcher3[ }]'; then
+  echo "::warning::$id Quickstep 无响应，关闭系统桌面进程"
+  adb shell am force-stop com.android.launcher3
+fi
 E2E_PLATFORM=android E2E_DEVICE="$ANDROID_SERIAL" pnpm test:e2e
