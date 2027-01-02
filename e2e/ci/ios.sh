@@ -23,7 +23,13 @@ cleanup() {
   xcrun simctl delete "$udid"
 }
 trap cleanup EXIT
-xcrun simctl bootstatus "$udid" -b
+# 防止某台卡在 BackBoard，耗尽同批剩余设备的运行时间。
+node -e '
+  const { execFileSync } = require("node:child_process");
+  execFileSync("xcrun", ["simctl", "bootstatus", process.argv[1], "-b"], {
+    stdio: "inherit", timeout: 480000, killSignal: "SIGKILL"
+  });
+' "$udid"
 xcrun simctl ui "$udid" content_size "$size"
 test "$(xcrun simctl ui "$udid" content_size)" = "$size"
 xcrun simctl install "$udid" "$RUNNER_TEMP/ZPaging.app"
